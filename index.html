@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWANA ING 安望納盈｜療癒空間出租</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;color:#1a1a1a;background:#fff;font-size:15px}
+.site{max-width:860px;margin:0 auto;padding:0 1rem 3rem}
+
+.hero{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid #e8e8e4;margin-bottom:2rem}
+.logo-mark{font-size:11px;letter-spacing:0.12em;color:#888;margin-bottom:8px;text-transform:uppercase}
+.hero h1{font-size:26px;font-weight:500;margin-bottom:8px;line-height:1.3}
+.hero p{font-size:14px;color:#666;line-height:1.7;max-width:520px;margin:0 auto 16px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}
+.htag{font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid #ddd;color:#666}
+.addr{font-size:12px;color:#888}
+
+.nav{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid #e8e8e4}
+.ntab{padding:10px 16px;font-size:13px;cursor:pointer;color:#888;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.ntab.on{color:#1a1a1a;font-weight:500;border-bottom-color:#1a1a1a}
+.sec{display:none}.sec.on{display:block}
+
+.space-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:1.5rem}
+@media(max-width:540px){.space-grid{grid-template-columns:1fr}}
+.scard{border:1px solid #e0e0dc;border-radius:12px;padding:1.25rem;background:#fff;cursor:pointer;transition:border-color .15s}
+.scard:hover{border-color:#bbb}
+.scard.expanded{border-color:#aaa}
+.floor-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;margin-bottom:6px;font-weight:500}
+.f1{background:#e8f5e9;color:#2e7d32}
+.f2a,.f2b{background:#fff8e1;color:#e65100}
+.f3{background:#e3f2fd;color:#1565c0}
+.scard h3{font-size:14px;font-weight:500;margin-bottom:4px}
+.sdesc{font-size:12px;color:#666;line-height:1.6;margin-bottom:8px}
+.stags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.stag{font-size:10px;padding:2px 6px;border-radius:3px;background:#f4f4f2;color:#666}
+.stag.warn{background:#fde8e8;color:#c62828}
+.sprices{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sp{background:#f4f4f2;border-radius:5px;padding:6px 8px}
+.splabel{font-size:10px;color:#888;margin-bottom:1px}
+.spval{font-size:13px;font-weight:500;color:#1a1a1a}
+.sp.best{background:#e8f5e9}
+.sp.best .spval{color:#2e7d32}
+.more-btn{font-size:11px;color:#888;cursor:pointer;margin-top:8px;display:inline-block;user-select:none}
+.detail{margin-top:10px;padding-top:10px;border-top:1px solid #e8e8e4;font-size:12px;color:#555;line-height:1.75;display:none}
+.detail strong{color:#1a1a1a;font-weight:500}
+.scard.expanded .detail{display:block}
+
+h2{font-size:16px;font-weight:500;margin-bottom:1rem;padding-bottom:6px;border-bottom:1px solid #e8e8e4}
+.policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+@media(max-width:540px){.policy-grid{grid-template-columns:1fr}}
+.pol-card{border:1px solid #e0e0dc;border-radius:8px;padding:1rem}
+.pol-title{font-size:13px;font-weight:500;margin-bottom:8px}
+.pol-row{font-size:12px;display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0f0ec;gap:8px}
+.pol-row:last-child{border:none}
+.pol-key{color:#888;flex-shrink:0}
+.pol-val{text-align:right;font-weight:500}
+
+.cancel-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+.cancel-table th{text-align:left;padding:7px 10px;font-weight:500;font-size:12px;color:#888;border-bottom:1px solid #e8e8e4;background:#f9f9f7}
+.cancel-table td{padding:7px 10px;border-bottom:1px solid #f0f0ec}
+.cancel-table tr:last-child td{border:none}
+.td-green{color:#2e7d32;font-weight:500}
+.td-red{color:#c62828;font-weight:500}
+
+.notice-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;padding:6px 0;line-height:1.6}
+.notice-row.neutral{color:#666}
+.notice-row.warn{color:#e65100}
+.notice-row.good{color:#2e7d32}
+
+.rule-list{list-style:none}
+.rule-list li{font-size:13px;padding:8px 0;border-bottom:1px solid #f0f0ec;line-height:1.65;display:flex;gap:10px}
+.rule-list li:last-child{border:none}
+.ri{color:#aaa;flex-shrink:0;min-width:18px}
+.divider{height:1px;background:#e8e8e4;margin:1.5rem 0}
+
+.booking-intro{background:#f9f9f7;border-radius:12px;padding:2rem;text-align:center;margin-bottom:1.5rem}
+.booking-intro h3{font-size:18px;font-weight:500;margin-bottom:8px}
+.booking-intro p{font-size:13px;color:#666;line-height:1.7;margin-bottom:1.5rem;max-width:480px;margin-left:auto;margin-right:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem;text-align:left}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid #e0e0dc;border-radius:8px;padding:14px}
+.step-num{font-size:10px;color:#888;margin-bottom:4px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
+.step-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.step-desc{font-size:12px;color:#666;line-height:1.6}
+.cta-btn{display:inline-block;padding:13px 32px;font-size:15px;font-weight:500;background:#1a1a1a;color:#fff;border-radius:8px;text-decoration:none;transition:background .15s}
+.cta-btn:hover{background:#333}
+.cta-note{font-size:11px;color:#888;margin-top:10px}
+
+.info-banner{background:#f4f4f2;border-radius:8px;padding:12px 16px;font-size:13px;color:#666;line-height:1.7}
+.footer{text-align:center;padding-top:2rem;border-top:1px solid #e8e8e4;font-size:12px;color:#888;line-height:2}
+</style>
+</head>
+<body>
+<div class="site">
+
+<div class="hero">
+  <div class="logo-mark">AWANA ING 安望納盈</div>
+  <h1>花蓮療癒空間出租</h1>
+  <p>四個各具能量的場域，等待與你的活動相遇。<br>個案療癒、課程教學、靜心冥想、社群聚會，一站滿足。</p>
+  <div class="hero-tags">
+    <span class="htag">身心靈課程</span>
+    <span class="htag">工作坊</span>
+    <span class="htag">靈氣練習</span>
+    <span class="htag">靜心冥想</span>
+    <span class="htag">社群聚會</span>
+    <span class="htag">攝影租借</span>
+    <span class="htag">可開統編發票</span>
+  </div>
+  <div class="addr">📍 花蓮市中央路三段 661 號 1–3 樓</div>
+</div>
+
+<div class="nav">
+  <div class="ntab on" onclick="nav('spaces')">空間介紹</div>
+  <div class="ntab" onclick="nav('policy')">租用規範</div>
+  <div class="ntab" onclick="nav('booking')">立即預約</div>
+</div>
+
+<!-- SPACES -->
+<div id="sec-spaces" class="sec on">
+  <div class="space-grid">
+
+    <div class="scard" id="card-1f" onclick="toggleCard('1f')">
+      <div class="floor-pill f1">1F</div>
+      <h3>靈境聚所</h3>
+      <div class="sdesc">落地玻璃門面 × 手繪藍色壁畫，花蓮最具視覺張力的身心靈聚集空間。適合對外型活動、社群聚會、攝影、展演。</div>
+      <div class="stags">
+        <span class="stag">手繪壁畫</span><span class="stag">沙發 / 和室區</span>
+        <span class="stag">餐桌聚會區</span><span class="stag">書架</span>
+        <span class="stag">玻璃門面</span><span class="stag">冷氣</span>
+        <span class="stag">約 15–20 人</span>
+      </div>
+      <div class="sprices">
+        <div class="sp"><div class="splabel">2 小時</div><div class="spval">NT$800</div></div>
+        <div class="sp"><div class="splabel">4 小時</div><div class="spval">NT$1,400</div></div>
+        <div class="sp"><div class="splabel">全日 8 小時</div><div class="spval">NT$2,500</div></div>
+        <div class="sp best"><div class="splabel">月方案 20 小時</div><div class="spval">NT$8,000</div></div>
+      </div>
+      <span class="more-btn">展開詳情 ▾</span>
+      <div class="detail">
+        <strong>適合活動類型</strong><br>
+        靈性社群夜聚、tarot / 雷諾曼小課、音樂演奏小聚、品牌 / 產品發表、攝影租借（壁畫背景）、身心靈市集前導活動、讀書會、課後分享交流會<br><br>
+        <strong>注意事項</strong><br>
+        1F 直對外部視野，活動性質須與 AWANA ING 品牌精神相符。空間內現有品牌物品不可移動，不可將店內陳設作為活動道具使用。
+      </div>
+    </div>
+
+    <div class="scard" id="card-2fa" onclick="toggleCard('2fa')">
+      <div class="floor-pill f2a">2F</div>
+      <h3>個案室 A</h3>
+      <div class="sdesc">白色靜謐場域，療癒床 + 諮詢桌椅一室兩用，含衛浴，是你與個案之間最安全的容器。</div>
+      <div class="stags">
+        <span class="stag">專業療癒床</span><span class="stag">諮詢桌椅</span>
+        <span class="stag">含衛浴</span><span class="stag">暖氣</span>
+        <span class="stag">1–2 人</span>
+      </div>
+      <div class="sprices">
+        <div class="sp"><div class="splabel">2 小時</div><div class="spval">NT$500</div></div>
+        <div class="sp"><div class="splabel">4 小時</div><div class="spval">NT$900</div></div>
+        <div class="sp"><div class="splabel">全日 8 小時</div><div class="spval">NT$1,600</div></div>
+        <div class="sp best"><div class="splabel">月方案 20 小時</div><div class="spval">NT$5,200</div></div>
+      </div>
+      <span class="more-btn">展開詳情 ▾</span>
+      <div class="detail">
+        <strong>適合活動類型</strong><br>
+        一對一能量療癒、靈氣療程、占卜個案（雷諾曼 / 塔羅）、心理諮詢、身體工作、靈性引導個案<br><br>
+        <strong>注意事項</strong><br>
+        僅限 1–2 人使用，不適合課程教學。空間需維持靜音，音量請配合鄰近房間。
+      </div>
+    </div>
+
+    <div class="scard" id="card-2fb" onclick="toggleCard('2fb')">
+      <div class="floor-pill f2b">2F</div>
+      <h3>教室 B</h3>
+      <div class="sdesc">溫暖黃色系能量教室，配備 55 吋移動螢幕、可折疊重排桌椅，是課程教學的理想容器。</div>
+      <div class="stags">
+        <span class="stag">55" 移動螢幕</span><span class="stag">HDMI / USB-C</span>
+        <span class="stag">折疊桌椅</span><span class="stag">冷氣</span>
+        <span class="stag">約 10–15 人</span>
+        <span class="stag warn">聖壇不可移動</span>
+      </div>
+      <div class="sprices">
+        <div class="sp"><div class="splabel">2 小時</div><div class="spval">NT$700</div></div>
+        <div class="sp"><div class="splabel">4 小時</div><div class="spval">NT$1,200</div></div>
+        <div class="sp"><div class="splabel">全日 8 小時</div><div class="spval">NT$2,000</div></div>
+        <div class="sp best"><div class="splabel">月方案 20 小時</div><div class="spval">NT$6,500</div></div>
+      </div>
+      <span class="more-btn">展開詳情 ▾</span>
+      <div class="detail">
+        <strong>適合活動類型</strong><br>
+        靈氣授課（臼井 / 聖火）、身心靈工作坊、占卜教學、能量課程、小型靜心帶領、讀書會<br><br>
+        <strong>注意事項</strong><br>
+        聖壇為固定能量設施，不可移動，申請即代表同意。桌椅可自由排列，使用後需復原原狀。
+      </div>
+    </div>
+
+    <div class="scard" id="card-3fc" onclick="toggleCard('3fc')">
+      <div class="floor-pill f3">3F</div>
+      <h3>療癒室 C</h3>
+      <div class="sdesc">花蓮唯一沉浸式療癒空間。充氣床 × 6、吊床、和室椅，氛圍燈一開，整個空間就是你的療癒場域。</div>
+      <div class="stags">
+        <span class="stag">充氣床 × 6</span><span class="stag">吊床 × 1</span>
+        <span class="stag">和室椅 × 4</span><span class="stag">氛圍燈光</span>
+        <span class="stag">折疊桌</span><span class="stag">小螢幕（可借）</span>
+        <span class="stag">冷氣</span><span class="stag">6–10 人</span>
+      </div>
+      <div class="sprices">
+        <div class="sp"><div class="splabel">2 小時</div><div class="spval">NT$800</div></div>
+        <div class="sp"><div class="splabel">4 小時</div><div class="spval">NT$1,400</div></div>
+        <div class="sp"><div class="splabel">全日 8 小時</div><div class="spval">NT$2,400</div></div>
+        <div class="sp best"><div class="splabel">月方案 20 小時</div><div class="spval">NT$7,500</div></div>
+      </div>
+      <span class="more-btn">展開詳情 ▾</span>
+      <div class="detail">
+        <strong>適合活動類型</strong><br>
+        靜心冥想引導、聲音缽 / 頌缽療癒工作坊、靈氣課程整合練習、深度放鬆體驗、能量工作坊、靈性退修小班<br><br>
+        <strong>注意事項</strong><br>
+        充氣床充放氣由租用者操作（備有電動充氣泵）。進退場各含 15 分鐘整理時間，不計入租用時數。
+      </div>
+    </div>
+
+  </div>
+  <div class="info-banner">
+    月方案為時數預購制，6 個月內彈性使用完畢。同日租用多室可洽詢組合優惠。連假期間（春節 / 國定假日）加收 20%。
+  </div>
+</div>
+
+<!-- POLICY -->
+<div id="sec-policy" class="sec">
+  <h2>計費說明</h2>
+  <div class="policy-grid">
+    <div class="pol-card">
+      <div class="pol-title">基本規則</div>
+      <div class="pol-row"><span class="pol-key">最短起租</span><span class="pol-val">2 小時</span></div>
+      <div class="pol-row"><span class="pol-key">計費單位</span><span class="pol-val">不足 1 小時以 1 小時計</span></div>
+      <div class="pol-row"><span class="pol-key">延時費</span><span class="pol-val">每 30 分鐘 NT$200</span></div>
+      <div class="pol-row"><span class="pol-key">連假加成</span><span class="pol-val">春節 / 國定 +20%</span></div>
+    </div>
+    <div class="pol-card">
+      <div class="pol-title">付款 / 發票</div>
+      <div class="pol-row"><span class="pol-key">付款方式</span><span class="pol-val">全支付 / 轉帳 / 現金</span></div>
+      <div class="pol-row"><span class="pol-key">月方案</span><span class="pol-val">月初預付，6 個月內用畢</span></div>
+      <div class="pol-row"><span class="pol-key">統編發票</span><span class="pol-val">可開二聯 / 三聯</span></div>
+      <div class="pol-row"><span class="pol-key">組合優惠</span><span class="pol-val">同日多室請洽詢</span></div>
+    </div>
+  </div>
+
+  <h2>取消與退費政策</h2>
+  <table class="cancel-table">
+    <tr><th>取消時間</th><th>退費比例</th></tr>
+    <tr><td>14 天前取消</td><td class="td-green">退 100%</td></tr>
+    <tr><td>10–13 天前取消</td><td>退 70%</td></tr>
+    <tr><td>7–9 天前取消</td><td>退 50%</td></tr>
+    <tr><td>4–6 天前取消</td><td>退 40%</td></tr>
+    <tr><td>2–3 天前取消</td><td>退 30%</td></tr>
+    <tr><td>1 天前取消</td><td>退 20%</td></tr>
+    <tr><td>當日取消 / 逾時未到</td><td class="td-red">不退費</td></tr>
+  </table>
+  <div class="notice-row neutral"><span>—</span><span>退款須扣除 NT$15 轉帳手續費（玉山銀行帳戶轉入者除外）。</span></div>
+  <div class="notice-row warn"><span>⚠</span><span>天災保障：因颱風 / 地震致花蓮縣政府公告停班停課，提供全額退費或免費改期。</span></div>
+  <div class="notice-row good"><span>✓</span><span>場地因素：若設備突發重大故障無法使用，本空間全額退費並提供後續租借補償。</span></div>
+
+  <div class="divider"></div>
+  <h2>使用規範</h2>
+  <ul class="rule-list">
+    <li><span class="ri">1.</span><span>預約須於使用前 15 天完成；臨時預約視當日空檔而定，取消政策依然適用。</span></li>
+    <li><span class="ri">2.</span><span>2F 教室 B 聖壇不可移動，提交申請即代表同意此條件。</span></li>
+    <li><span class="ri">3.</span><span>未經洽詢，不得擅自使用 AWANA ING 品牌道具、蠟燭或能量物品。</span></li>
+    <li><span class="ri">4.</span><span>租用結束須將桌椅恢復原狀，損壞照價賠償。</span></li>
+    <li><span class="ri">5.</span><span>全面禁菸、禁酒，請勿攜帶重口味食物。晚間 21:00 後請降低音量。</span></li>
+    <li><span class="ri">6.</span><span>活動性質僅受理身心靈、教育、療癒相關，不符者不受理申請。</span></li>
+    <li><span class="ri">7.</span><span>租用者須自負學員保險與安全責任，AWANA ING 不承擔第三方責任。</span></li>
+    <li><span class="ri">8.</span><span>AWANA ING 自用課程優先，如有衝突將提前 72 小時通知並協調補償方案。</span></li>
+    <li><span class="ri">9.</span><span>長期合作（連續 3 個月月方案以上）可簽訂書面合作備忘錄（MOU）。</span></li>
+  </ul>
+</div>
+
+<!-- BOOKING -->
+<div id="sec-booking" class="sec">
+  <div class="booking-intro">
+    <h3>三步驟完成預約</h3>
+    <p>填寫申請表單後，我們將於 1 個工作日內以 LINE 或電話回覆確認。確認檔期後發送電子合約與付款帳單，收到款項即完成預訂。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">提交表單</div>
+        <div class="step-desc">填寫希望空間、日期、活動類型等基本資訊。</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">確認 &amp; 簽約</div>
+        <div class="step-desc">1 個工作日內回覆確認，發送電子合約與付款資訊。</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">完成預訂</div>
+        <div class="step-desc">收到款項後即視為成功預訂，空間為你保留。</div>
+      </div>
+    </div>
+    <a class="cta-btn" href="https://forms.gle/gqEQEgsBME3a9ZCN9" target="_blank" rel="noopener">前往預約表單 →</a>
+    <div class="cta-note">點擊後將開啟 Google 表單｜建議先閱讀「租用規範」再填寫</div>
+  </div>
+
+  <h2>各空間定價速查</h2>
+  <div style="overflow-x:auto">
+  <table class="cancel-table">
+    <tr><th>空間</th><th>2 小時</th><th>4 小時</th><th>全日 8h</th><th>月方案 20h</th></tr>
+    <tr><td>1F 靈境聚所</td><td>NT$800</td><td>NT$1,400</td><td>NT$2,500</td><td class="td-green">NT$8,000</td></tr>
+    <tr><td>2F 個案室 A</td><td>NT$500</td><td>NT$900</td><td>NT$1,600</td><td class="td-green">NT$5,200</td></tr>
+    <tr><td>2F 教室 B</td><td>NT$700</td><td>NT$1,200</td><td>NT$2,000</td><td class="td-green">NT$6,500</td></tr>
+    <tr><td>3F 療癒室 C</td><td>NT$800</td><td>NT$1,400</td><td>NT$2,400</td><td class="td-green">NT$7,500</td></tr>
+  </table>
+  </div>
+  <div style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">
+    月方案為時數預購制，6 個月內使用完畢。連假加收 20%。如有疑問歡迎私訊 IG 洽詢。
+  </div>
+</div>
+
+<div class="footer">
+  AWANA ING 安望納盈<br>
+  花蓮市中央路三段 661 號 1–3 樓<br>
+  合作洽詢請私訊 IG 或來信<br><br>
+  安 · 望 · 納 · 盈
+</div>
+
+</div>
+<script>
+function nav(id){
+  document.querySelectorAll('.ntab').forEach((t,i)=>{
+    t.classList.toggle('on',['spaces','policy','booking'][i]===id);
+  });
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function toggleCard(id){
+  const card=document.getElementById('card-'+id);
+  const was=card.classList.contains('expanded');
+  document.querySelectorAll('.scard').forEach(c=>{
+    c.classList.remove('expanded');
+    const b=c.querySelector('.more-btn');
+    if(b)b.textContent='展開詳情 ▾';
+  });
+  if(!was){
+    card.classList.add('expanded');
+    card.querySelector('.more-btn').textContent='收起 ▴';
+  }
+}
+</script>
+</body>
+</html>
